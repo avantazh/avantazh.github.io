@@ -211,12 +211,14 @@ cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--
 .hours li:last-child{border-bottom:0}
 .hours span{color:var(--muted)}
 .hours b{color:var(--dark);font-weight:600}
-.socials{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .socials a{
-  background:#fff;border:1px solid rgba(18,32,44,.08);
-  padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;
-  color:var(--blue-dark);
+  width:48px;height:48px;border-radius:12px;overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .15s ease;
+  display:block;
 }
+.socials a:hover{transform:translateY(-3px)}
+.socials img{width:100%;height:100%;object-fit:cover;display:block}
 .map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:320px}
 
 /* ФУТЕР */
@@ -284,4 +286,5 @@ cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--
   .sert{width:100px;height:140px}
   .banks{grid-template-columns:repeat(2,1fr)}
   .banks img{height:64px;padding:10px}
+  .socials a{width:44px;height:44px}
 }
