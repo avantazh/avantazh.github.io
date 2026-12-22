@@ -1,3 +1,4 @@
+/* Плавный скролл по якорям */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
     const id = a.getAttribute('href');
@@ -8,6 +9,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
+/* Появление секций */
 const io = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -20,4 +22,44 @@ const io = new IntersectionObserver(entries => {
 document.querySelectorAll('.section, .hero').forEach(el => {
   el.classList.add('reveal');
   io.observe(el);
+});
+
+/* Лайтбокс для сертификатов — делегирование */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.querySelector('.lightbox__close');
+
+function openLightbox(src){
+  if (!lightbox || !lightboxImg) return;
+  lightboxImg.src = src;
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(){
+  if (!lightbox || !lightboxImg) return;
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  lightboxImg.src = '';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.sert');
+  if (btn) {
+    const src = btn.getAttribute('data-img') || btn.querySelector('img')?.src;
+    if (src) openLightbox(src);
+  }
+});
+
+if (lightbox) {
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+}
+if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
 });
