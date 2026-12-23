@@ -47,7 +47,7 @@ function closeLightbox(){
 
 document.addEventListener('click', e => {
   const btn = e.target.closest('.sert');
-  if (btn && !btn.classList.contains('sert--pdf')) {
+  if (btn) {
     const src = btn.getAttribute('data-img') || btn.querySelector('img')?.src;
     if (src) openLightbox(src);
   }
@@ -62,4 +62,32 @@ if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLightbox();
+});
+
+/* МОДАЛЬНОЕ ОКНО: СЕРТИФИКАЦИЯ */
+const certModal = document.getElementById('certModal');
+const openCertBtn = document.getElementById('openCertModal');
+const certCloseBtn = certModal ? certModal.querySelector('.modal__close') : null;
+const certBackdrop = certModal ? certModal.querySelector('.modal__backdrop') : null;
+
+function openCert(){
+  if (!certModal) return;
+  certModal.classList.add('open');
+  certModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCert(){
+  if (!certModal) return;
+  certModal.classList.remove('open');
+  certModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+if (openCertBtn) openCertBtn.addEventListener('click', openCert);
+if (certCloseBtn) certCloseBtn.addEventListener('click', closeCert);
+if (certBackdrop) certBackdrop.addEventListener('click', closeCert);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeCert();
 });
