@@ -47,7 +47,7 @@ function closeLightbox(){
 
 document.addEventListener('click', e => {
   const btn = e.target.closest('.sert');
-  if (btn) {
+  if (btn && !btn.classList.contains('sert--pdf')) {
     const src = btn.getAttribute('data-img') || btn.querySelector('img')?.src;
     if (src) openLightbox(src);
   }
