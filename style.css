@@ -47,6 +47,14 @@ h3{font-size:18px;margin-bottom:8px}
   border-bottom:1px solid rgba(18,32,44,.06);
 }
 .header__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px}
+.header__partners{display:flex;align-items:center;gap:14px}
+.header__partners a{
+  display:flex;align-items:center;justify-content:center;
+  height:40px;padding:2px 4px;border-radius:8px;
+  transition:transform .15s ease, background .15s ease;
+}
+.header__partners a:hover{transform:translateY(-2px);background:rgba(18,32,44,.04)}
+.header__partners img{height:36px;width:auto;object-fit:contain}
 .header__info{display:flex;flex-direction:column;font-size:13px;line-height:1.3}
 .header__phone{font-weight:800;font-size:18px;color:var(--dark)}
 .header__hours{color:var(--muted)}
@@ -72,8 +80,6 @@ h3{font-size:18px;margin-bottom:8px}
 .hero__sub{font-size:18px;max-width:700px;margin-bottom:18px;margin-top:18px;color:var(--muted)}
 .hero__sub:last-of-type{margin-bottom:28px}
 .hero__actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-
-/* БЕЙДЖ-КНОПКА */
 .hero__badge{
   display:inline-block;font-size:13px;font-weight:600;color:var(--blue-dark);
   background:rgba(31,111,168,.1);padding:8px 16px;border-radius:999px;
@@ -326,6 +332,8 @@ cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--
 @media(max-width:860px){
   .contacts{grid-template-columns:1fr}
   .header__info{display:none}
+  .header__partners{gap:10px}
+  .header__partners img{height:30px}
   .specialist{grid-template-columns:1fr;text-align:center}
   .specialist__avatar{order:-1}
   .specialist__avatar img{margin:0 auto}
@@ -348,4 +356,5 @@ cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--
   .socials a{width:44px;height:44px}
   .doc-link{width:100%;justify-content:flex-start}
   .modal__content{padding:24px 18px}
+  .header__partners img{height:26px}
 }
