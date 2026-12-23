@@ -69,9 +69,14 @@ h3{font-size:18px;margin-bottom:8px}
   pointer-events:none;
 }
 .hero__inner{position:relative}
-.hero__sub{font-size:18px;max-width:700px;margin-bottom:18px;color:var(--muted)}
+.hero__sub{font-size:18px;max-width:700px;margin-bottom:18px;margin-top:18px;color:var(--muted)}
 .hero__sub:last-of-type{margin-bottom:28px}
-.hero__actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:0}
+.hero__actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.hero__badge{
+  display:inline-block;font-size:13px;font-weight:600;color:var(--blue-dark);
+  background:rgba(31,111,168,.1);padding:8px 16px;border-radius:999px;
+  letter-spacing:.3px;
+}
 
 /* СЕКЦИИ */
 .section{padding:72px 0}
@@ -92,14 +97,22 @@ h3{font-size:18px;margin-bottom:8px}
 }
 .specialist__text{color:var(--muted);margin-bottom:18px;max-width:620px}
 .specialist__link{margin-top:16px;display:inline-flex}
-.serts{display:flex;flex-wrap:wrap;gap:14px}
+.serts{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
 .sert{
-  background:none;border:0;padding:0;cursor:zoom-in;border-radius:10px;
+  background:#fff;border:0;padding:0;cursor:zoom-in;border-radius:10px;
   overflow:hidden;box-shadow:var(--shadow);transition:transform .15s ease;
-  width:120px;height:170px;
+  width:120px;height:170px;display:flex;align-items:center;justify-content:center;
 }
 .sert:hover{transform:translateY(-3px)}
-.sert img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.sert img{
+  width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;
+  background:#fff;padding:4px;
+}
+.sert--pdf{
+  cursor:pointer;background:linear-gradient(135deg,#e85520,#ff6b35);
+  color:#fff;font-weight:800;font-size:20px;letter-spacing:.5px;
+}
+.sert--pdf:hover{filter:brightness(1.05)}
 
 /* УСЛУГИ */
 .services{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
@@ -246,6 +259,7 @@ cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--
 .lightbox img{
   max-width:100%;max-height:90vh;border-radius:8px;
   box-shadow:0 20px 60px rgba(0,0,0,.5);
+  object-fit:contain;background:#fff;
 }
 .lightbox__close{
   position:absolute;top:16px;right:20px;width:44px;height:44px;
